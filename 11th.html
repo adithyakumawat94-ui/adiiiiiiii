@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Identity Scanner | Adithya Innovations</title>
+    <style>
+        body { background: #000; color: #0f0; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        .box { width: 350px; border: 2px solid #0f0; padding: 30px; border-radius: 15px; text-align: center; position: relative; background: #050505; transition: 0.1s; }
+        .panic { animation: shake 0.1s infinite, flash 0.2s infinite; border-color: red !important; }
+        @keyframes shake { 0% { transform: translate(2px, 2px); } 50% { transform: translate(-2px, -2px); } 100% { transform: translate(2px, 2px); } }
+        @keyframes flash { 0% { box-shadow: 0 0 10px red; } 50% { box-shadow: 0 0 50px red; } }
+        h1 { font-size: 18px; color: #fff; letter-spacing: 2px; }
+        input { width: 100%; padding: 12px; margin: 20px 0; background: #111; border: 1px solid #0f0; color: #0f0; text-align: center; font-size: 16px; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; background: #0f0; color: #000; border: none; font-weight: 900; cursor: pointer; border-radius: 5px; }
+        #status { font-size: 12px; margin-top: 15px; min-height: 40px; }
+        #result-area { display: none; }
+        .result-text { font-size: 32px; font-weight: 900; color: red; margin: 20px 0; display: block; }
+        .dance { font-size: 50px; display: inline-block; animation: bounce 0.4s infinite alternate; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+        .footer { font-size: 9px; margin-top: 25px; color: #004400; }
+    </style>
+</head>
+<body>
+
+<div class="box" id="mainBox">
+    <h1>ADITHYA INNOVATIONS</h1>
+    <p style="font-size: 10px;">NEURAL MAPPING v9.2</p>
+
+    <div id="ui">
+        <input type="text" id="nameIn" placeholder="Enter Full Name...">
+        <button onclick="go()">ANALYZE NOW</button>
+    </div>
+
+    <div id="status"></div>
+
+    <div id="result-area">
+        <div class="dance">🕺</div>
+        <span class="result-text" id="res"></span>
+        <div class="dance">💃</div>
+        <p style="color:#fff; font-size: 10px;">SCAN FAILED: SUBJECT IS A TOTAL LOSER</p>
+    </div>
+
+    <div class="footer">ENCRYPTED BY ADITHYA CORE</div>
+</div>
+
+<script>
+    function go() {
+        let n = document.getElementById('nameIn').value.trim().toLowerCase();
+        if(!n) return alert("Enter Name!");
+        document.getElementById('ui').style.display = 'none';
+        let s = document.getElementById('status');
+        let b = document.getElementById('mainBox');
+
+        setTimeout(() => { s.innerText = "Connecting to Satellite..."; }, 500);
+        setTimeout(() => { s.innerText = "Scanning Brain Cells... [0 FOUND]"; }, 1500);
+        setTimeout(() => { 
+            s.style.color = "red";
+            s.innerText = "SYSTEM OVERLOAD: IQ TOO LOW!"; 
+            b.classList.add('panic');
+        }, 2500);
+
+        setTimeout(() => {
+            b.classList.remove('panic');
+            s.style.display = 'none';
+            document.getElementById('result-area').style.display = 'block';
+            let res = document.getElementById('res');
+            let fr = ["goutam", "rishabh", "shaksham", "shumbam", "diti", "moksh", "aarav", "bhavya", "sumedh", "palash", "dharshil", "tanishqka"];
+            let ins = ["CHUTIYA", "BHN KA LAVDA", "MADARCHOD", "ULLU KA PATTA", "GADA", "GHODA"];
+            
+            if (n === "adithya" || n === "aditya") {
+                res.innerText = "TERA BAAP"; res.style.color = "#0f0";
+                document.querySelectorAll('.dance').forEach(d => d.innerText = "👑");
+            } else if (fr.includes(n)) {
+                res.innerText = ins[Math.floor(Math.random() * ins.length)];
+            } else {
+                res.innerText = "LAUDE";
+            }
+        }, 4500);
+    }
+</script>
+</body>
+</html>
